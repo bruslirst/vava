@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Database1Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="Database1Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="menu" EntityType="Database1Model.menu" />
+    <EntitySet Name="obych" EntityType="Database1Model.obych" />
+    <EntitySet Name="pers" EntityType="Database1Model.pers" />
+    <EntitySet Name="prepodi" EntityType="Database1Model.prepodi" />
+    <EntitySet Name="pitan" EntityType="Database1Model.pitan" />
+    <AssociationSet Name="FK_pitan_menu" Association="Database1Model.FK_pitan_menu">
+      <End Role="menu" EntitySet="menu" />
+      <End Role="pitan" EntitySet="pitan" />
+    </AssociationSet>
+    <AssociationSet Name="FK_pitan_obych" Association="Database1Model.FK_pitan_obych">
+      <End Role="obych" EntitySet="obych" />
+      <End Role="pitan" EntitySet="pitan" />
+    </AssociationSet>
+    <AssociationSet Name="FK_pitan_pers" Association="Database1Model.FK_pitan_pers">
+      <End Role="pers" EntitySet="pers" />
+      <End Role="pitan" EntitySet="pitan" />
+    </AssociationSet>
+    <AssociationSet Name="FK_pitan_prepodi" Association="Database1Model.FK_pitan_prepodi">
+      <End Role="prepodi" EntitySet="prepodi" />
+      <End Role="pitan" EntitySet="pitan" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="menu">
+    <Key>
+      <PropertyRef Name="Id_menu" />
+    </Key>
+    <Property Name="Id_menu" Type="Int32" Nullable="false" />
+    <Property Name="bludo" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+    <Property Name="Kkal" Type="Int32" />
+    <Property Name="Kl" Type="Int32" />
+    <NavigationProperty Name="pitan" Relationship="Database1Model.FK_pitan_menu" FromRole="menu" ToRole="pitan" />
+  </EntityType>
+  <EntityType Name="obych">
+    <Key>
+      <PropertyRef Name="Id_pupil" />
+    </Key>
+    <Property Name="Id_pupil" Type="Int32" Nullable="false" />
+    <Property Name="FIO" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+    <Property Name="Klass" Type="Int32" />
+    <NavigationProperty Name="pitan" Relationship="Database1Model.FK_pitan_obych" FromRole="obych" ToRole="pitan" />
+  </EntityType>
+  <EntityType Name="pers">
+    <Key>
+      <PropertyRef Name="staff_id" />
+    </Key>
+    <Property Name="staff_id" Type="Int32" Nullable="false" />
+    <Property Name="name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="position" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="schedule" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="pitan" Relationship="Database1Model.FK_pitan_pers" FromRole="pers" ToRole="pitan" />
+  </EntityType>
+  <EntityType Name="prepodi">
+    <Key>
+      <PropertyRef Name="Id_Teacher" />
+    </Key>
+    <Property Name="Id_Teacher" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FIO" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Klassifikacia" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Phone" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="pitan" Relationship="Database1Model.FK_pitan_prepodi" FromRole="prepodi" ToRole="pitan" />
+  </EntityType>
+  <EntityType Name="pitan">
+    <Key>
+      <PropertyRef Name="name" />
+    </Key>
+    <Property Name="Pit_id" Type="Int32" />
+    <Property Name="name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FIO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="bludo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="nameP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Data_pit" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="menu" Relationship="Database1Model.FK_pitan_menu" FromRole="pitan" ToRole="menu" />
+    <NavigationProperty Name="obych" Relationship="Database1Model.FK_pitan_obych" FromRole="pitan" ToRole="obych" />
+    <NavigationProperty Name="pers" Relationship="Database1Model.FK_pitan_pers" FromRole="pitan" ToRole="pers" />
+    <NavigationProperty Name="prepodi" Relationship="Database1Model.FK_pitan_prepodi" FromRole="pitan" ToRole="prepodi" />
+  </EntityType>
+  <Association Name="FK_pitan_menu">
+    <End Type="Database1Model.menu" Role="menu" Multiplicity="0..1" />
+    <End Type="Database1Model.pitan" Role="pitan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="menu">
+        <PropertyRef Name="Id_menu" />
+      </Principal>
+      <Dependent Role="pitan">
+        <PropertyRef Name="Pit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_pitan_obych">
+    <End Type="Database1Model.obych" Role="obych" Multiplicity="0..1" />
+    <End Type="Database1Model.pitan" Role="pitan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="obych">
+        <PropertyRef Name="Id_pupil" />
+      </Principal>
+      <Dependent Role="pitan">
+        <PropertyRef Name="Pit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_pitan_pers">
+    <End Type="Database1Model.pers" Role="pers" Multiplicity="0..1" />
+    <End Type="Database1Model.pitan" Role="pitan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="pers">
+        <PropertyRef Name="staff_id" />
+      </Principal>
+      <Dependent Role="pitan">
+        <PropertyRef Name="Pit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_pitan_prepodi">
+    <End Type="Database1Model.prepodi" Role="prepodi" Multiplicity="0..1" />
+    <End Type="Database1Model.pitan" Role="pitan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="prepodi">
+        <PropertyRef Name="Id_Teacher" />
+      </Principal>
+      <Dependent Role="pitan">
+        <PropertyRef Name="Pit_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

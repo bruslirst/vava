@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище Database1ModelContainer" CdmEntityContainer="Database1Entities">
+    <EntitySetMapping Name="menu">
+      <EntityTypeMapping TypeName="Database1Model.menu">
+        <MappingFragment StoreEntitySet="menu">
+          <ScalarProperty Name="Kl" ColumnName="Kl" />
+          <ScalarProperty Name="Kkal" ColumnName="Kkal" />
+          <ScalarProperty Name="bludo" ColumnName="bludo" />
+          <ScalarProperty Name="Id_menu" ColumnName="Id_menu" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="obych">
+      <EntityTypeMapping TypeName="Database1Model.obych">
+        <MappingFragment StoreEntitySet="obych">
+          <ScalarProperty Name="Klass" ColumnName="Klass" />
+          <ScalarProperty Name="FIO" ColumnName="FIO" />
+          <ScalarProperty Name="Id_pupil" ColumnName="Id_pupil" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="pers">
+      <EntityTypeMapping TypeName="Database1Model.pers">
+        <MappingFragment StoreEntitySet="pers">
+          <ScalarProperty Name="schedule" ColumnName="schedule" />
+          <ScalarProperty Name="position" ColumnName="position" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="staff_id" ColumnName="staff_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="prepodi">
+      <EntityTypeMapping TypeName="Database1Model.prepodi">
+        <MappingFragment StoreEntitySet="prepodi">
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Klassifikacia" ColumnName="Klassifikacia" />
+          <ScalarProperty Name="FIO" ColumnName="FIO" />
+          <ScalarProperty Name="Id_Teacher" ColumnName="Id_Teacher" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="pitan">
+      <EntityTypeMapping TypeName="Database1Model.pitan">
+        <MappingFragment StoreEntitySet="pitan">
+          <ScalarProperty Name="Data_pit" ColumnName="Data_pit" />
+          <ScalarProperty Name="nameP" ColumnName="nameP" />
+          <ScalarProperty Name="bludo" ColumnName="bludo" />
+          <ScalarProperty Name="FIO" ColumnName="FIO" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="Pit_id" ColumnName="Pit_id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>
